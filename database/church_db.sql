@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS church_db;
+USE church_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS members (
+  member_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  phone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS donations (
+  donation_id INT AUTO_INCREMENT PRIMARY KEY,
+  member_id INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
+  CONSTRAINT fk_donation_member
+    FOREIGN KEY (member_id) REFERENCES members(member_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  event_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  date DATE NOT NULL
+);
+
+INSERT INTO users (username, password)
+VALUES ('admin', 'admin123')
+ON DUPLICATE KEY UPDATE username = VALUES(username);
