@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
+import img1 from './assets/img1.jpg'
+import img2 from './assets/img2.jpg'
+import img3 from './assets/img3.jpg'
+import img4 from './assets/img4.jpg'
+import img5 from './assets/img5.jpg'
+import img6 from './assets/img6.jpg'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
@@ -29,6 +35,53 @@ async function apiRequest(path, options = {}) {
 function cardTitle(title) {
   return <h2 className="text-lg font-semibold text-slate-800">{title}</h2>
 }
+
+const publicNavLinks = ['Home', 'Events', 'Pages', 'Give Online', 'Messages', 'Contact']
+
+const serviceItems = [
+  {
+    title: 'Weekly Services',
+    description: 'Join our regular worship services and moments of prayer every week.',
+  },
+  {
+    title: 'Youth',
+    description: 'Helping young people grow in faith, character, and community.',
+  },
+  {
+    title: 'Kids',
+    description: 'A warm and joyful space where children learn the Word of God.',
+  },
+  {
+    title: 'Special Events',
+    description: 'Stay connected with conferences, celebrations, and outreach activities.',
+  },
+  {
+    title: 'Counseling',
+    description: 'Guidance, encouragement, and spiritual support for families and individuals.',
+  },
+  {
+    title: 'Benevolence',
+    description: 'Serving the local community through care, support, and compassion.',
+  },
+]
+
+const messageCards = [
+  {
+    image: img4,
+    title: 'Renewing Your Mind',
+    meta: 'Hope for Tomorrow',
+  },
+  {
+    image: img5,
+    title: 'Having Faith When Life Is Hard',
+    meta: 'Past Messages',
+  },
+  {
+    image: img6,
+    title: 'The Hope of His Calling',
+    meta: 'Next Message',
+  },
+]
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -224,21 +277,21 @@ function App() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-xl bg-white p-4 shadow">
           <p className="text-sm text-slate-500">Total Members</p>
-          <p className="mt-2 text-2xl font-bold text-indigo-700">{members.length}</p>
+          <p className="mt-2 text-2xl font-bold text-[#071d38]">{members.length}</p>
         </div>
         <div className="rounded-xl bg-white p-4 shadow">
           <p className="text-sm text-slate-500">Total Donations</p>
-          <p className="mt-2 text-2xl font-bold text-emerald-700">{totalDonations} RWF</p>
+          <p className="mt-2 text-2xl font-bold text-[#f28c45]">{totalDonations} RWF</p>
         </div>
         <div className="rounded-xl bg-white p-4 shadow">
           <p className="text-sm text-slate-500">This Month Donations</p>
-          <p className="mt-2 text-2xl font-bold text-blue-700">
+          <p className="mt-2 text-2xl font-bold text-[#de7630]">
             {currentMonthDonations} RWF
           </p>
         </div>
         <div className="rounded-xl bg-white p-4 shadow">
           <p className="text-sm text-slate-500">Upcoming Events</p>
-          <p className="mt-2 text-2xl font-bold text-amber-700">{events.length}</p>
+          <p className="mt-2 text-2xl font-bold text-[#8c4d22]">{events.length}</p>
         </div>
       </div>
     )
@@ -251,7 +304,7 @@ function App() {
           {cardTitle(memberEditId ? 'Update Member' : 'New Member')}
           <form onSubmit={handleSaveMember} className="mt-4 space-y-3">
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               placeholder="Member name"
               value={memberForm.name}
               onChange={(event) =>
@@ -259,14 +312,14 @@ function App() {
               }
             />
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               placeholder="Phone number"
               value={memberForm.phone}
               onChange={(event) =>
                 setMemberForm((prev) => ({ ...prev, phone: event.target.value }))
               }
             />
-            <button className="w-full rounded bg-indigo-600 px-3 py-2 text-white hover:bg-indigo-700">
+            <button className="w-full rounded bg-[#f28c45] px-3 py-2 text-white hover:bg-[#de7630]">
               {memberEditId ? 'Update Member' : 'Save Member'}
             </button>
           </form>
@@ -274,7 +327,7 @@ function App() {
 
         <div className="overflow-hidden rounded-xl bg-white shadow">
           <table className="w-full text-left">
-            <thead className="bg-slate-100 text-sm text-slate-600">
+            <thead className="bg-[#f8ede2] text-sm text-slate-600">
               <tr>
                 <th className="px-3 py-2">ID</th>
                 <th className="px-3 py-2">Name</th>
@@ -284,13 +337,13 @@ function App() {
             </thead>
             <tbody>
               {members.map((member) => (
-                <tr key={member.member_id} className="border-t border-slate-100">
+                <tr key={member.member_id} className="border-t border-[#f3e3d3]">
                   <td className="px-3 py-2">{member.member_id}</td>
                   <td className="px-3 py-2">{member.name}</td>
                   <td className="px-3 py-2">{member.phone}</td>
                   <td className="flex gap-2 px-3 py-2">
                     <button
-                      className="rounded bg-amber-500 px-2 py-1 text-xs text-white"
+                      className="rounded bg-[#de7630] px-2 py-1 text-xs text-white"
                       onClick={() => {
                         setMemberForm({ name: member.name, phone: member.phone })
                         setMemberEditId(member.member_id)
@@ -321,7 +374,7 @@ function App() {
           {cardTitle('Record Donation')}
           <form onSubmit={handleSaveDonation} className="mt-4 space-y-3">
             <select
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               value={donationForm.member_id}
               onChange={(event) =>
                 setDonationForm((prev) => ({ ...prev, member_id: event.target.value }))
@@ -335,7 +388,7 @@ function App() {
               ))}
             </select>
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               placeholder="Amount"
               type="number"
               value={donationForm.amount}
@@ -344,14 +397,14 @@ function App() {
               }
             />
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               type="date"
               value={donationForm.date}
               onChange={(event) =>
                 setDonationForm((prev) => ({ ...prev, date: event.target.value }))
               }
             />
-            <button className="w-full rounded bg-indigo-600 px-3 py-2 text-white hover:bg-indigo-700">
+            <button className="w-full rounded bg-[#f28c45] px-3 py-2 text-white hover:bg-[#de7630]">
               Save Donation
             </button>
           </form>
@@ -359,7 +412,7 @@ function App() {
 
         <div className="overflow-hidden rounded-xl bg-white shadow">
           <table className="w-full text-left">
-            <thead className="bg-slate-100 text-sm text-slate-600">
+            <thead className="bg-[#f8ede2] text-sm text-slate-600">
               <tr>
                 <th className="px-3 py-2">Donation ID</th>
                 <th className="px-3 py-2">Member</th>
@@ -374,7 +427,7 @@ function App() {
                   (member) => member.member_id === donation.member_id,
                 )
                 return (
-                  <tr key={donation.donation_id} className="border-t border-slate-100">
+                  <tr key={donation.donation_id} className="border-t border-[#f3e3d3]">
                     <td className="px-3 py-2">{donation.donation_id}</td>
                     <td className="px-3 py-2">{donor ? donor.name : 'Unknown Member'}</td>
                     <td className="px-3 py-2">{donation.amount} RWF</td>
@@ -404,7 +457,7 @@ function App() {
           {cardTitle(eventEditId ? 'Update Event' : 'New Event')}
           <form onSubmit={handleSaveEvent} className="mt-4 space-y-3">
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               placeholder="Event name"
               value={eventForm.name}
               onChange={(event) =>
@@ -412,14 +465,14 @@ function App() {
               }
             />
             <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
+              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-[#f28c45]"
               type="date"
               value={eventForm.date}
               onChange={(event) =>
                 setEventForm((prev) => ({ ...prev, date: event.target.value }))
               }
             />
-            <button className="w-full rounded bg-indigo-600 px-3 py-2 text-white hover:bg-indigo-700">
+            <button className="w-full rounded bg-[#f28c45] px-3 py-2 text-white hover:bg-[#de7630]">
               {eventEditId ? 'Update Event' : 'Save Event'}
             </button>
           </form>
@@ -427,7 +480,7 @@ function App() {
 
         <div className="overflow-hidden rounded-xl bg-white shadow">
           <table className="w-full text-left">
-            <thead className="bg-slate-100 text-sm text-slate-600">
+            <thead className="bg-[#f8ede2] text-sm text-slate-600">
               <tr>
                 <th className="px-3 py-2">Event ID</th>
                 <th className="px-3 py-2">Name</th>
@@ -437,13 +490,13 @@ function App() {
             </thead>
             <tbody>
               {events.map((eventItem) => (
-                <tr key={eventItem.event_id} className="border-t border-slate-100">
+                <tr key={eventItem.event_id} className="border-t border-[#f3e3d3]">
                   <td className="px-3 py-2">{eventItem.event_id}</td>
                   <td className="px-3 py-2">{eventItem.name}</td>
                   <td className="px-3 py-2">{eventItem.date}</td>
                   <td className="flex gap-2 px-3 py-2">
                     <button
-                      className="rounded bg-amber-500 px-2 py-1 text-xs text-white"
+                      className="rounded bg-[#de7630] px-2 py-1 text-xs text-white"
                       onClick={() => {
                         setEventForm({ name: eventItem.name, date: eventItem.date })
                         setEventEditId(eventItem.event_id)
@@ -474,7 +527,7 @@ function App() {
           {cardTitle('Member Report')}
           <div className="mt-4 overflow-hidden rounded border border-slate-200">
             <table className="w-full text-left">
-              <thead className="bg-slate-100 text-sm text-slate-600">
+              <thead className="bg-[#f8ede2] text-sm text-slate-600">
                 <tr>
                   <th className="px-3 py-2">Member</th>
                   <th className="px-3 py-2">Phone</th>
@@ -483,7 +536,7 @@ function App() {
               </thead>
               <tbody>
                 {memberDonationSummary.map((report) => (
-                  <tr key={report.member_id} className="border-t border-slate-100">
+                  <tr key={report.member_id} className="border-t border-[#f3e3d3]">
                     <td className="px-3 py-2">{report.name}</td>
                     <td className="px-3 py-2">{report.phone}</td>
                     <td className="px-3 py-2">{report.total} RWF</td>
@@ -498,7 +551,7 @@ function App() {
           {cardTitle('Event Report')}
           <div className="mt-4 overflow-hidden rounded border border-slate-200">
             <table className="w-full text-left">
-              <thead className="bg-slate-100 text-sm text-slate-600">
+              <thead className="bg-[#f8ede2] text-sm text-slate-600">
                 <tr>
                   <th className="px-3 py-2">Event Name</th>
                   <th className="px-3 py-2">Date</th>
@@ -509,7 +562,7 @@ function App() {
                 {events.map((eventItem) => {
                   const isPast = new Date(eventItem.date) < new Date()
                   return (
-                    <tr key={eventItem.event_id} className="border-t border-slate-100">
+                    <tr key={eventItem.event_id} className="border-t border-[#f3e3d3]">
                       <td className="px-3 py-2">{eventItem.name}</td>
                       <td className="px-3 py-2">{eventItem.date}</td>
                       <td className="px-3 py-2">
@@ -517,7 +570,7 @@ function App() {
                           className={`rounded px-2 py-1 text-xs font-medium ${
                             isPast
                               ? 'bg-slate-200 text-slate-700'
-                              : 'bg-emerald-100 text-emerald-700'
+                              : 'bg-[#fde6d4] text-[#de7630]'
                           }`}
                         >
                           {isPast ? 'Completed' : 'Upcoming'}
@@ -536,45 +589,232 @@ function App() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-        <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
-          <h1 className="text-2xl font-bold text-slate-800">Church Management System</h1>
-          <p className="mt-1 text-sm text-slate-500">Sign in to continue</p>
-          <form onSubmit={handleLogin} className="mt-5 space-y-3">
-            <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
-              placeholder="Username"
-              value={loginForm.username}
-              onChange={(event) =>
-                setLoginForm((prev) => ({ ...prev, username: event.target.value }))
-              }
-            />
-            <input
-              className="w-full rounded border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500"
-              type="password"
-              placeholder="Password"
-              value={loginForm.password}
-              onChange={(event) =>
-                setLoginForm((prev) => ({ ...prev, password: event.target.value }))
-              }
-            />
-            {loginError && <p className="text-sm text-red-600">{loginError}</p>}
-            <button className="w-full rounded bg-indigo-600 px-3 py-2 text-white hover:bg-indigo-700">
-              Login
-            </button>
-          </form>
-          <p className="mt-4 text-xs text-slate-500">Demo login: admin / admin123</p>
-          <p className="mt-2 text-xs text-slate-500">
-            Backend URL: <span className="font-medium">{API_BASE_URL}</span>
-          </p>
-        </div>
+      <div className="min-h-screen bg-[#f7f4ef] text-slate-900">
+        <section className="relative overflow-hidden bg-[#071d38]">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-35"
+            style={{ backgroundImage: `url(${img1})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#071d38] via-[#09254b]/90 to-[#071d38]/70" />
+
+          <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:px-8">
+            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 text-white">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f28c45] text-sm font-bold text-[#f28c45]">
+                  C
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.35em] text-white/60">Rubavu</p>
+                  <p className="text-lg font-semibold">Church</p>
+                </div>
+              </div>
+
+              <nav className="hidden gap-6 text-sm text-white/80 lg:flex">
+                {publicNavLinks.map((item) => (
+                  <a key={item} href="#home" className="transition hover:text-[#f28c45]">
+                    {item}
+                  </a>
+                ))}
+              </nav>
+
+              <button className="rounded bg-[#f28c45] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#de7630]">
+                Donate
+              </button>
+            </header>
+
+            <div className="grid gap-10 pt-14 lg:grid-cols-[1.1fr_430px] lg:items-start">
+              <div className="max-w-xl text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#f3bb8f]">
+                  Church Love, Faith Love
+                </p>
+                <h1 className="mt-6 text-5xl font-bold leading-tight sm:text-6xl">
+                  Welcome To
+                  <br />
+                  Our Church
+                </h1>
+                <p className="mt-6 max-w-lg text-base leading-7 text-white/75">
+                  A peaceful place to worship, serve, and grow in faith together with the
+                  community. Access the church management system by signing in from the form.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <a
+                    href="#login"
+                    className="rounded bg-[#f28c45] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#de7630]"
+                  >
+                    It&apos;s New Here
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="login"
+                className="rounded-[28px] bg-white/95 p-6 shadow-[0_20px_60px_rgba(3,16,33,0.35)] backdrop-blur"
+              >
+                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#f28c45]">
+                  Sign In
+                </p>
+                <h2 className="mt-3 text-3xl font-bold text-slate-900">
+                  Church Management System
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-500">
+                  Use your account to access members, donations, events, and reports.
+                </p>
+                <form onSubmit={handleLogin} className="mt-6 space-y-4">
+                  <input
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#f28c45] focus:bg-white"
+                    placeholder="Username"
+                    value={loginForm.username}
+                    onChange={(event) =>
+                      setLoginForm((prev) => ({ ...prev, username: event.target.value }))
+                    }
+                  />
+                  <input
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-[#f28c45] focus:bg-white"
+                    type="password"
+                    placeholder="Password"
+                    value={loginForm.password}
+                    onChange={(event) =>
+                      setLoginForm((prev) => ({ ...prev, password: event.target.value }))
+                    }
+                  />
+                  {loginError && (
+                    <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+                      {loginError}
+                    </p>
+                  )}
+                  <button className="w-full rounded-xl bg-[#f28c45] px-4 py-3 font-semibold text-white transition hover:bg-[#de7630]">
+                    Login
+                  </button>
+                </form>
+                <div className="mt-5 space-y-2 text-xs text-slate-500">
+                  <p>
+                    Demo login: <span className="font-semibold text-slate-700">admin / admin123</span>
+                  </p>
+                  <p>
+                    Backend URL: <span className="font-medium">{API_BASE_URL}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative mx-auto mt-12 max-w-5xl translate-y-16">
+              <div className="grid gap-5 rounded-[28px] bg-white p-5 shadow-[0_20px_50px_rgba(15,23,42,0.18)] md:grid-cols-[240px_1fr] md:items-center md:p-7">
+                <img
+                  src={img1}
+                  alt="Worship gathering"
+                  className="h-40 w-full rounded-2xl object-cover md:h-full"
+                />
+                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <h3 className="text-3xl font-bold text-slate-900">
+                      Join the Sunday Live Stream
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-500">
+                      Every Sunday at 9:00 am and 11:00 am
+                    </p>
+                  </div>
+                  <div className="flex gap-3">
+                    <button className="rounded bg-[#f28c45] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#de7630]">
+                      Join Now
+                    </button>
+                    <button className="rounded border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                      Past Messages
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">
+                Our Services
+              </p>
+              <h2 className="mt-4 text-4xl font-bold leading-tight text-slate-900">
+                We Love Serving Our Local Community
+              </h2>
+              <p className="mt-5 max-w-md text-base leading-7 text-slate-600">
+                Through worship, discipleship, counseling, and outreach, our church exists
+                to love God and serve people with compassion.
+              </p>
+              <button className="mt-8 rounded bg-[#f28c45] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#de7630]">
+                Learn More
+              </button>
+
+              <div className="mt-10 grid grid-cols-2 gap-4">
+                <img
+                  src={img2}
+                  alt="Church youth fellowship"
+                  className="h-40 w-full rounded-2xl object-cover shadow-sm"
+                />
+                <img
+                  src={img3}
+                  alt="Church community outdoors"
+                  className="h-40 w-full rounded-2xl object-cover shadow-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {serviceItems.map((item) => (
+                <div key={item.title} className="rounded-2xl bg-white p-6 shadow-sm">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-lg text-slate-700">
+                    +
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-slate-900">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-500">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">
+                Current Series
+              </p>
+              <h2 className="mt-4 text-4xl font-bold text-slate-900">Hope for Tomorrow</h2>
+              <p className="mt-4 text-base leading-7 text-slate-500">
+                Get caught up with messages that inspire faith, hope, and daily spiritual
+                growth for the whole family.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-8 lg:grid-cols-3">
+              {messageCards.map((card) => (
+                <article key={card.title} className="group">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    className="h-64 w-full rounded-2xl object-cover"
+                  />
+                  <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400">
+                    {card.meta}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold text-slate-900">{card.title}</h3>
+                  <a
+                    href="#login"
+                    className="mt-5 inline-flex text-sm font-semibold uppercase tracking-[0.15em] text-slate-900 transition group-hover:text-[#f28c45]"
+                  >
+                    Listen To The Message
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-slate-100">
-      <header className="bg-indigo-700 px-4 py-4 text-white">
+    <div className="min-h-screen bg-[#f7f4ef]">
+      <header className="bg-[#071d38] px-4 py-4 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">Rubavu Church Management System</h1>
           <button
@@ -593,7 +833,7 @@ function App() {
           </div>
         )}
         {loadingData && (
-          <div className="mb-4 rounded border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-700">
+          <div className="mb-4 rounded border border-[#f3d1bb] bg-[#fff3ea] px-3 py-2 text-sm text-[#b85e20]">
             Loading latest data from database...
           </div>
         )}
@@ -609,8 +849,8 @@ function App() {
               key={key}
               className={`rounded px-3 py-2 text-sm font-medium ${
                 activeTab === key
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-white text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#f28c45] text-white'
+                  : 'bg-white text-slate-700 hover:bg-[#f8ede2]'
               }`}
               onClick={() => setActiveTab(key)}
             >
